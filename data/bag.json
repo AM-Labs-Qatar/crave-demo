@@ -619,10 +619,10 @@
       "guestPhone": "Phone number",
       "confirmPickup": "Confirm pickup",
       "optionsInStore": "Options in store",
+      "kitchen": "Kitchen",
       "brandsTitle": "Choose a brand",
       "brandsLead": "Pickup · Crave Holding Qatar",
-      "brand": "BAG",
-      "kitchen": "Kitchen"
+      "brand": "BAG"
     },
     "ar": {
       "eachOne": "للواحدة",
@@ -703,7 +703,7 @@
       "updated": "محدّث",
       "termsUpdated": "محدّث",
       "company": "كريف هولدنج",
-      "menuBlurb": "قائمة الاستلام",
+      "menuBlurb": "عرض قائمة الاستلام",
       "privacyBlurb": "",
       "termsBlurb": "",
       "contactBlurb": "",
@@ -729,10 +729,10 @@
       "guestPhone": "رقم الهاتف",
       "confirmPickup": "تأكيد الاستلام",
       "optionsInStore": "الخيارات في المحل",
+      "kitchen": "المطبخ",
       "brandsTitle": "اختر علامة",
       "brandsLead": "استلام · كريف هولدنج قطر",
-      "brand": "باج",
-      "kitchen": "المطبخ"
+      "brand": "باج"
     }
   }
 }

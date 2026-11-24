@@ -26,7 +26,7 @@ export const BRANDS: Record<BrandId, Brand> = {
     accent: "#4BC7EC",
     accentDeep: "#26BBEB",
     onAccent: "#042633",
-    logo: "/brand/float.svg",
+    logo: "/brand/float.png",
   },
   aseer: {
     id: "aseer",
@@ -38,7 +38,7 @@ export const BRANDS: Record<BrandId, Brand> = {
     accent: "#D22027",
     accentDeep: "#B01016",
     onAccent: "#fff",
-    logo: "/brand/aseer.svg",
+    logo: "/brand/aseer.png",
   },
   bag: {
     id: "bag",
@@ -50,7 +50,7 @@ export const BRANDS: Record<BrandId, Brand> = {
     accent: "#E01F4B",
     accentDeep: "#DE0B3F",
     onAccent: "#fff",
-    logo: "/brand/bag.svg",
+    logo: "/brand/bag.png",
   },
 };
 

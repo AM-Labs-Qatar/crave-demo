@@ -24,7 +24,7 @@ export function loadCatalog(brandId: BrandId): BrandCatalog {
   catalog.settings = {
     currencyEn: catalog.settings?.currencyEn || "QAR",
     currencyAr: catalog.settings?.currencyAr || "ر.ق",
-    logo: catalog.settings?.logo || `/brand/${brandId}.svg`,
+    logo: catalog.settings?.logo || `/brand/${brandId}.png`,
   };
   cache.set(brandId, catalog);
   return catalog;

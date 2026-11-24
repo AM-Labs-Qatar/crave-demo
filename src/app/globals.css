@@ -111,11 +111,11 @@ body {
   user-select: none;
   pointer-events: none;
   transform: translateZ(0);
-  /* Fit the portrait viewport without the previous oversize crop or zoom. */
   height: 100% !important;
   top: 0 !important;
   bottom: 0 !important;
-  object-position: center;
+  /* Keep the product in frame on tall phones; avoid cropping the dish away. */
+  object-position: center 42%;
 }
 
 /* Drink cans sit high in the frame and meet the diet filters. Nudge them
@@ -142,11 +142,11 @@ body {
   background:
     linear-gradient(
       to bottom,
-      rgba(20, 17, 15, 0.78) 0%,
-      rgba(20, 17, 15, 0.22) 16%,
-      rgba(20, 17, 15, 0.08) 36%,
-      rgba(20, 17, 15, 0.18) 52%,
-      rgba(20, 17, 15, 0.82) 78%,
+      rgba(20, 17, 15, 0.5) 0%,
+      rgba(20, 17, 15, 0.12) 14%,
+      transparent 38%,
+      rgba(20, 17, 15, 0.2) 58%,
+      rgba(20, 17, 15, 0.78) 80%,
       rgba(20, 17, 15, 0.96) 100%
     );
   pointer-events: none;
@@ -158,17 +158,17 @@ body {
   right: 0;
   bottom: 0;
   z-index: 2;
-  padding: 0 20px calc(28px + env(safe-area-inset-bottom, 0px));
+  padding: 0 22px calc(32px + env(safe-area-inset-bottom, 0px));
   pointer-events: none;
 }
 
 .section-label {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: var(--font-sans);
-  font-size: var(--text-caption);
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 600;
   line-height: var(--leading-caption);
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
   color: var(--brand-accent, #d52029);
   overflow-wrap: anywhere;
 }
@@ -188,12 +188,11 @@ body {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-title);
-  line-height: var(--leading-title);
+  font-size: clamp(1.375rem, 5.5vw, 1.75rem);
+  line-height: 1.15;
   letter-spacing: -0.02em;
-  color: #f3e4c4;
-  text-shadow: 0 1px 12px rgba(20, 17, 15, 0.45);
-  /* Long names wrap (even unbroken words) and stop at two lines. */
+  color: #f5f3f0;
+  text-shadow: 0 1px 10px rgba(20, 17, 15, 0.4);
   min-width: 0;
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -206,10 +205,11 @@ body {
   margin: 0;
   flex-shrink: 0;
   font-family: var(--font-sans);
-  font-size: var(--text-body);
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
   line-height: var(--leading-caption);
-  color: #f3e4c4;
+  color: #f5f3f0;
+  font-variant-numeric: tabular-nums;
 }
 
 .dish-price .from {
@@ -277,12 +277,12 @@ body {
 }
 
 .dish-desc {
-  margin: 0 0 8px;
+  margin: 8px 0 0;
   max-width: 34rem;
-  font-size: var(--text-body);
+  font-size: 0.9375rem;
   font-weight: 400;
-  line-height: var(--leading-body);
-  color: rgba(243, 228, 196, 0.86);
+  line-height: 1.4;
+  color: rgba(245, 243, 240, 0.78);
 }
 
 .dish-desc-feed {
@@ -305,14 +305,14 @@ body {
 .slide-cta {
   display: inline-flex;
   align-items: center;
-  margin-top: 12px;
+  margin-top: 14px;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 18px;
   border-radius: 12px;
   background: var(--brand-accent, #d52029);
   color: var(--on-accent, #fff);
   font-family: var(--font-sans);
-  font-size: var(--text-body);
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0;
@@ -1621,7 +1621,14 @@ button {
   width: 100%; height: 64px; pointer-events: auto;
   color: #f3e4c4; text-decoration: none; border-radius: 8px;
 }
-.chrome-header .brand-mark .wordmark-img { height: 64px; max-width: 100%; object-fit: contain; width: auto; flex-shrink: 0; }
+.chrome-header .brand-mark .wordmark-img {
+  height: 40px;
+  width: 40px;
+  max-width: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
 .branch-switch {
   grid-area: branch; justify-self: start;
   display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%;
@@ -1773,7 +1780,7 @@ button {
 .detail-add,
 .slide-add {
   background: var(--brand-accent, var(--color-red)) !important;
-  color: #14110f !important;
+  color: var(--on-accent, #fff) !important;
 }
 
 .price-options {
@@ -1785,13 +1792,11 @@ button {
   min-height: 100svh;
   max-width: 430px;
   margin: 0 auto;
-  padding: 48px 20px 40px;
+  padding: 40px 20px 32px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  background:
-    radial-gradient(ellipse at top, rgba(75, 199, 236, 0.08), transparent 50%),
-    #14110f;
+  gap: 24px;
+  background: #14110f;
 }
 
 .landing-top {
@@ -1802,70 +1807,91 @@ button {
 
 .landing-eyebrow {
   margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(243, 228, 196, 0.55);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(245, 243, 240, 0.5);
 }
 
 .landing-title {
-  margin: 12px 0 8px;
+  margin: 16px 0 6px;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 7vw, 2.125rem);
-  line-height: 1.1;
+  font-size: clamp(1.625rem, 6.5vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #f5f3f0;
 }
 
 .landing-lead {
   margin: 0;
-  color: rgba(243, 228, 196, 0.7);
-  font-size: 0.95rem;
+  color: rgba(245, 243, 240, 0.62);
+  font-size: 0.9375rem;
+  line-height: 1.4;
 }
 
 .brand-cards {
   list-style: none;
-  margin: 0;
+  margin: 8px 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .brand-card {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 20px 18px;
-  border-radius: 16px;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
   text-decoration: none;
-  color: #f3e4c4;
-  border: 1px solid color-mix(in srgb, var(--brand-accent) 35%, transparent);
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--brand-accent) 18%, transparent), transparent 60%),
-    #1a1714;
-  transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  color: #f5f3f0;
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 28%, rgba(245, 243, 240, 0.08));
+  background: color-mix(in srgb, var(--brand-accent) 8%, #1a1715);
+  transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out), background 160ms var(--ease-out);
 }
 
 .brand-card:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
+}
+
+.brand-card-mark {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(20, 17, 15, 0.45);
+  display: grid;
+  place-items: center;
 }
 
 .brand-card-logo {
-  height: 28px;
-  width: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  object-position: inline-start;
+}
+
+.brand-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .brand-card-name {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  color: var(--brand-accent);
+  letter-spacing: -0.01em;
+  color: #f5f3f0;
 }
 
 .brand-card-loc {
-  font-size: 0.9rem;
-  color: rgba(243, 228, 196, 0.65);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: rgba(245, 243, 240, 0.58);
 }
 
 .landing-foot {
@@ -1874,11 +1900,11 @@ button {
   gap: 12px;
   align-items: flex-start;
   margin-top: auto;
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
 }
 
 .landing-foot a {
-  color: rgba(243, 228, 196, 0.7);
+  color: rgba(245, 243, 240, 0.55);
 }
 
 .confirm-page,
@@ -1895,9 +1921,9 @@ button {
 .confirm-kicker {
   margin: 0;
   color: var(--brand-accent);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 12px;
+  letter-spacing: 0.01em;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .confirm-title {

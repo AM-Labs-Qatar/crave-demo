@@ -110,7 +110,7 @@ const SHARED = {
     optionsInStore: "Options in store",
     kitchen: "Kitchen",
     brandsTitle: "Choose a brand",
-    brandsLead: "Pickup · Crave Holding Qatar",
+    brandsLead: "Pickup at the branch",
   },
   ar: {
     eachOne: "للواحدة",
@@ -219,7 +219,7 @@ const SHARED = {
     optionsInStore: "الخيارات في المحل",
     kitchen: "المطبخ",
     brandsTitle: "اختر علامة",
-    brandsLead: "استلام · كريف هولدنج قطر",
+    brandsLead: "استلام من الفرع",
   },
 } as const;
 

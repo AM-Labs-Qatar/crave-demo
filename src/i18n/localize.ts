@@ -1,4 +1,5 @@
 import type { Category, Dish } from "@/catalog/types";
+import { cleanLabel } from "@/lib/labels";
 import type { Lang } from "./lang";
 
 export type { Lang };
@@ -8,7 +9,8 @@ export function pickName(
   lang: Lang,
 ) {
   const en = item.name ?? item.nameEn ?? "";
-  return lang === "ar" && item.nameAr ? item.nameAr : en;
+  const raw = lang === "ar" && item.nameAr ? item.nameAr : en;
+  return cleanLabel(raw);
 }
 
 export function dishDescription(
@@ -20,12 +22,13 @@ export function dishDescription(
   lang: Lang,
 ) {
   const en = dish.description ?? dish.descriptionEn ?? "";
-  return lang === "ar" && dish.descriptionAr ? dish.descriptionAr : en;
+  const raw = lang === "ar" && dish.descriptionAr ? dish.descriptionAr : en;
+  return cleanLabel(raw);
 }
 
 export function sectionName(id: string, lang: Lang, categories: Category[]) {
   const c = categories.find((cat) => cat.id === id);
-  return c ? pickName(c, lang) : id;
+  return c ? pickName(c, lang) : cleanLabel(id);
 }
 
 export type { Dish };

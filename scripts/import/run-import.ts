@@ -104,8 +104,8 @@ async function savePhoto(
   try {
     await sharp(buf)
       .rotate()
-      .resize({ width: 1200, height: 1600, fit: "inside", withoutEnlargement: true })
-      .jpeg({ quality: 78, mozjpeg: true })
+      .resize({ width: 1400, height: 1400, fit: "inside", withoutEnlargement: true })
+      .jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: "4:4:4" })
       .toFile(abs);
     return publicPath;
   } catch {

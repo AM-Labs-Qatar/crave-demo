@@ -11,14 +11,14 @@ export function Landing() {
   return (
     <main className="landing" id="main">
       <header className="landing-head">
-        <p className="landing-kicker">{t.company}</p>
-        <div className="landing-tools">
-          <h1>{t.brandsTitle}</h1>
-          <LangButton />
+        <div className="landing-top">
+          <p className="landing-eyebrow">{t.company}</p>
+          <LangButton tone="light" />
         </div>
+        <h1 className="landing-title">{t.brandsTitle}</h1>
         <p className="landing-lead">{t.brandsLead}</p>
       </header>
-      <ul className="brand-list">
+      <ul className="brand-cards">
         {BRAND_LIST.map((brand) => {
           const name = lang === "ar" ? brand.nameAr : brand.nameEn;
           const place = lang === "ar" ? brand.locationAr : brand.locationEn;
@@ -27,11 +27,21 @@ export function Landing() {
               <Link
                 href={`/${brand.id}`}
                 className="brand-card"
-                style={{ "--brand-accent": brand.accent } as CSSProperties}
+                style={
+                  {
+                    "--brand-accent": brand.accent,
+                    "--brand-deep": brand.accentDeep,
+                    "--on-accent": brand.onAccent,
+                  } as CSSProperties
+                }
               >
-                <img src={brand.logo} alt="" width={180} height={40} />
-                <span className="brand-card-name">{name}</span>
-                <span className="brand-card-place">{place}</span>
+                <span className="brand-card-mark">
+                  <img src={brand.logo} alt="" className="brand-card-logo" width={72} height={72} />
+                </span>
+                <span className="brand-card-copy">
+                  <span className="brand-card-name">{name}</span>
+                  <span className="brand-card-loc">{place}</span>
+                </span>
               </Link>
             </li>
           );

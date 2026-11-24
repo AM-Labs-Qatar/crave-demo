@@ -10,7 +10,7 @@ test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true
 test("english guest can place an order", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Choose a brand" })).toBeVisible();
-  await expect(page.getByText("Pickup · Crave Holding Qatar")).toBeVisible();
+  await expect(page.getByText("Pickup at the branch")).toBeVisible();
   await page.getByRole("link", { name: /Float/ }).click();
   await expect(page).toHaveURL(/\/float$/);
   const float = page.locator("article:not([inert])").first();

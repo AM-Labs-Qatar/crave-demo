@@ -8,7 +8,7 @@ export default async function Home() {
   const ar = lang === "ar";
 
   return (
-    <LandingLocaleProvider initial={lang} >
+    <LandingLocaleProvider initial={lang}>
       <main className="landing" dir={ar ? "rtl" : "ltr"} lang={lang}>
         <header className="landing-head">
           <div className="landing-top">
@@ -19,7 +19,7 @@ export default async function Home() {
             {ar ? "اختر علامة" : "Choose a brand"}
           </h1>
           <p className="landing-lead">
-            {ar ? "استلام · كريف هولدنج قطر" : "Pickup · Crave Holding Qatar"}
+            {ar ? "استلام من الفرع" : "Pickup at the branch"}
           </p>
         </header>
         <ul className="brand-cards">
@@ -31,20 +31,25 @@ export default async function Home() {
                 style={{
                   ["--brand-accent" as string]: brand.accent,
                   ["--brand-deep" as string]: brand.accentDeep,
+                  ["--on-accent" as string]: brand.onAccent,
                 }}
               >
-                <img
-                  src={brand.logo}
-                  alt=""
-                  className="brand-card-logo"
-                  width={120}
-                  height={36}
-                />
-                <span className="brand-card-name">
-                  {ar ? brand.nameAr : brand.nameEn}
+                <span className="brand-card-mark">
+                  <img
+                    src={brand.logo}
+                    alt=""
+                    className="brand-card-logo"
+                    width={72}
+                    height={72}
+                  />
                 </span>
-                <span className="brand-card-loc">
-                  {ar ? brand.locationAr : brand.locationEn}
+                <span className="brand-card-copy">
+                  <span className="brand-card-name">
+                    {ar ? brand.nameAr : brand.nameEn}
+                  </span>
+                  <span className="brand-card-loc">
+                    {ar ? brand.locationAr : brand.locationEn}
+                  </span>
                 </span>
               </Link>
             </li>
