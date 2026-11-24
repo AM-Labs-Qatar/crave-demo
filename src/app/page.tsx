@@ -32,6 +32,7 @@ export default async function Home() {
                   ["--brand-accent" as string]: brand.accent,
                   ["--brand-deep" as string]: brand.accentDeep,
                   ["--on-accent" as string]: brand.onAccent,
+                  ["--mark-bg" as string]: brand.markBg,
                 }}
               >
                 <span className="brand-card-mark">
@@ -39,8 +40,8 @@ export default async function Home() {
                     src={brand.logo}
                     alt=""
                     className="brand-card-logo"
-                    width={72}
-                    height={72}
+                    width={96}
+                    height={64}
                   />
                 </span>
                 <span className="brand-card-copy">

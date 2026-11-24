@@ -32,11 +32,12 @@ export function Landing() {
                     "--brand-accent": brand.accent,
                     "--brand-deep": brand.accentDeep,
                     "--on-accent": brand.onAccent,
+                    "--mark-bg": brand.markBg,
                   } as CSSProperties
                 }
               >
                 <span className="brand-card-mark">
-                  <img src={brand.logo} alt="" className="brand-card-logo" width={72} height={72} />
+                  <img src={brand.logo} alt="" className="brand-card-logo" width={96} height={64} />
                 </span>
                 <span className="brand-card-copy">
                   <span className="brand-card-name">{name}</span>

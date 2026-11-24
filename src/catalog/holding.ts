@@ -12,7 +12,7 @@ export function holdingCatalog(): BrandCatalog {
     settings: {
       currencyEn: "QAR",
       currencyAr: "ر.ق",
-      logo: "/brand/float.png",
+      logo: "/brand/float-mark.png",
     },
     copy: {
       en: { brand: "Crave Holding", address: "Qatar" },

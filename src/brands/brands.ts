@@ -12,7 +12,10 @@ export type Brand = {
   accentDeep: string;
   /** Text drawn on `accent`. */
   onAccent: string;
+  /** Full-colour mark for landing cards and chrome. */
   logo: string;
+  /** Tile behind the mark so light/dark logos both read. */
+  markBg: string;
 };
 
 export const BRANDS: Record<BrandId, Brand> = {
@@ -26,7 +29,8 @@ export const BRANDS: Record<BrandId, Brand> = {
     accent: "#4BC7EC",
     accentDeep: "#26BBEB",
     onAccent: "#042633",
-    logo: "/brand/float.png",
+    logo: "/brand/float-mark.png",
+    markBg: "#0B1C22",
   },
   aseer: {
     id: "aseer",
@@ -38,7 +42,8 @@ export const BRANDS: Record<BrandId, Brand> = {
     accent: "#D22027",
     accentDeep: "#B01016",
     onAccent: "#fff",
-    logo: "/brand/aseer.png",
+    logo: "/brand/aseer-mark.png",
+    markBg: "#F5F3F0",
   },
   bag: {
     id: "bag",
@@ -50,7 +55,8 @@ export const BRANDS: Record<BrandId, Brand> = {
     accent: "#E01F4B",
     accentDeep: "#DE0B3F",
     onAccent: "#fff",
-    logo: "/brand/bag.png",
+    logo: "/brand/bag-mark.png",
+    markBg: "#F5F3F0",
   },
 };
 
