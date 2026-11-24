@@ -28,7 +28,7 @@ function normalizeSearch(value: string) {
     .trim();
 }
 
-function Feed({ location }: { location: string }) {
+function Feed() {
   const menu = useMenu();
   const { itemCount, totalQar } = useCart();
   const { lang, t } = useLocale();
@@ -234,7 +234,6 @@ function Feed({ location }: { location: string }) {
     <div className={`shell${sheetOpen ? " is-sheet" : ""}${itemCount > 0 ? " has-order" : ""}`}>
       <header className={`chrome-header${searchOpen ? " search-open" : ""}`} inert={sheetOpen}>
         <Link href="/" className="branch-switch" prefetch={false}>
-          <span className="branch-switch-name">{location}</span>
           <span className="branch-kind">{voice.kind}</span>
         </Link>
         <Link href="/" className="brand-mark" aria-label={t.brandsTitle} prefetch={false}>
@@ -424,11 +423,11 @@ function TicketIcon() {
   );
 }
 
-export function MenuFeed({ location }: { location: string }) {
+export function MenuFeed() {
   const { brandId } = useMenu();
   return (
     <CartProvider storageKey={`crave-demo-cart-${brandId}`}>
-      <Feed location={location} />
+      <Feed />
     </CartProvider>
   );
 }

@@ -1829,7 +1829,7 @@ button {
   letter-spacing: 0.04em;
   opacity: 0.78;
 }
-.branch-kind::before {
+.branch-switch-name + .branch-kind::before {
   content: "·";
   margin-inline: 6px;
   opacity: 0.7;
@@ -2367,14 +2367,5 @@ button {
 [data-theme="bag"] .dish-photo { object-position: center 26%; }
 [data-theme="bag"] .slide-cta {
   border-radius: 8px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  min-height: 40px;
 }
 [data-theme="bag"] .detail-body { padding-top: 10px; }
-[data-theme="bag"] .detail-add,
-[data-theme="bag"] .slide-cta {
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
