@@ -489,12 +489,12 @@ body {
   margin: 0;
   overflow: hidden;
   border-radius: 22px 22px 0 0;
-  background: #efe6d6;
+  background: #14110f;
   touch-action: none;
 }
 
 .detail-photo {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
