@@ -44,11 +44,10 @@ export function CategoryOverlay({ open, title, label, closeLabel, logo, brand, o
         </header>
         {filters ?? null}
         <nav className="category-grid" aria-label={label}>
-          {options.map((option, index) => (
+          {options.map((option) => (
             <button key={option.id} type="button" className="category-tile" disabled={option.disabled}
               aria-current={option.id === value ? "true" : undefined}
               onClick={() => onChange(option.id)}>
-              <span className="category-tile-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <span className="category-tile-name">{option.label}</span>
               <svg className="category-tile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
