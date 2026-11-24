@@ -43,14 +43,13 @@ export function DishDetailSheet({ dish, onClose }: Props) {
   const description = dishDescription(dish, lang);
   const category = sectionName(dish.section, lang, menu.categories);
   const patterned = isPatternImage(dish.image) || dish.image.startsWith("/brand/");
-  const optionsLabel = t.optionsInStore;
   const lineTotal = dish.priceQar == null ? null : Math.round(dish.priceQar * qty * 100) / 100;
 
   function onPointerDown(e: PointerEvent) {
     const sheet = sheetRef.current;
     if (!sheet) return;
     const target = e.target as HTMLElement;
-    const onGrab = Boolean(target.closest(".sheet-grab"));
+    const onGrab = Boolean(target.closest(".sheet-grab, .detail-photo-wrap"));
     const onControl = Boolean(target.closest("button, a, input, textarea, label"));
     if (onControl && !onGrab) return;
     if (!onGrab && sheet.scrollTop > 2) return;
@@ -58,75 +57,143 @@ export function DishDetailSheet({ dish, onClose }: Props) {
   }
 
   function onAdd() {
+    if (justAdded) return;
     add(dish.id, qty, note.trim());
     setJustAdded(true);
     window.clearTimeout(addedTimer.current);
-    addedTimer.current = window.setTimeout(() => {
-      setJustAdded(false);
-      requestClose();
-    }, 700);
+    addedTimer.current = window.setTimeout(() => requestClose(), 320);
   }
 
   return (
     <div className="sheet-root">
-      <button ref={backdropRef} type="button" className="sheet-backdrop" aria-label={t.closeDetails} onClick={requestClose} />
+      <button
+        ref={backdropRef}
+        type="button"
+        className="sheet-backdrop"
+        aria-label={t.closeDetails}
+        onClick={requestClose}
+      />
       <div
         ref={sheetRef}
         className="detail-sheet"
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-labelledby="detail-title"
         onPointerDown={onPointerDown}
         onPointerMove={movePointer}
         onPointerUp={endPointer}
         onPointerCancel={endPointer}
       >
-        <div className="sheet-grab" aria-hidden="true" />
-        <header className="detail-head">
+        <div className="detail-photo-wrap">
+          <div className="sheet-grab" aria-hidden="true" />
+          {patterned ? (
+            <div
+              className="detail-photo dish-photo-pattern"
+              style={{ backgroundImage: `url(${dish.image})` }}
+              aria-hidden="true"
+            />
+          ) : (
+            <Image
+              src={dish.image}
+              alt={title}
+              fill
+              sizes="(max-width: 430px) 100vw, 430px"
+              unoptimized
+              className="detail-photo"
+              draggable={false}
+            />
+          )}
+          {!patterned ? (
+            <button
+              type="button"
+              className="detail-photo-open"
+              aria-label={title}
+              aria-haspopup="dialog"
+              onClick={(e) => setViewFrom(e.currentTarget.parentElement)}
+            />
+          ) : null}
+        </div>
+
+        <header className="detail-kicker-row">
+          <p className="ticket-kicker">{category}</p>
+          <button ref={closeRef} type="button" className="ticket-close" onClick={requestClose}>
+            {t.close}
+          </button>
+        </header>
+
+        <div className="detail-title-row">
           <div>
-            <p className="detail-category">{category}</p>
-            <h2 className="detail-name">{title}</h2>
+            <h2 id="detail-title" className="ticket-title">
+              {title}
+            </h2>
+          </div>
+          <p className="detail-unit" aria-live="polite">
             <PriceShown
               priceQar={dish.priceQar}
               format={(n) => formatQar(n, lang, menu.settings)}
-              optionsLabel={optionsLabel}
+              optionsLabel={t.optionsInStore}
             />
-          </div>
-          <button ref={closeRef} type="button" className="ticket-close" onClick={requestClose}>{t.close}</button>
-        </header>
-
-        <button type="button" className="detail-photo-btn" onClick={(e) => setViewFrom(e.currentTarget)} aria-label={title}>
-          {patterned ? (
-            <div className="detail-photo dish-photo-pattern" style={{ backgroundImage: `url(${dish.image})` }} />
-          ) : (
-            <Image src={dish.image} alt={title} width={800} height={1000} className="detail-photo" />
-          )}
-        </button>
+          </p>
+        </div>
 
         {description ? <p className="detail-desc">{description}</p> : null}
 
-        <label className="detail-note">
+        <label className="order-comment">
           <span>{t.comment}</span>
-          <textarea value={note} onChange={(e) => setNote(e.target.value.slice(0, 400))} placeholder={t.commentPlaceholder} rows={2} />
+          <textarea
+            value={note}
+            maxLength={400}
+            rows={3}
+            placeholder={t.commentPlaceholder}
+            onChange={(e) => setNote(e.target.value)}
+          />
         </label>
 
-        <div className="detail-qty">
-          <button type="button" className="qty-btn" aria-label={t.fewer} onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
-          <span className="qty-num" aria-live="polite">{qty}</span>
-          <button type="button" className="qty-btn" aria-label={t.more} onClick={() => setQty((q) => Math.min(20, q + 1))}>+</button>
+        <div className="detail-foot">
+          <div className="line-qty">
+            <button
+              type="button"
+              className="qty-btn"
+              aria-label={t.fewer}
+              disabled={qty <= 1}
+              onClick={() => setQty((q) => Math.max(1, q - 1))}
+            >
+              −
+            </button>
+            <span className="qty-num" aria-live="polite">
+              {qty}
+            </span>
+            <button
+              type="button"
+              className="qty-btn"
+              aria-label={t.more}
+              onClick={() => setQty((q) => Math.min(20, q + 1))}
+            >
+              +
+            </button>
+          </div>
+          <button
+            type="button"
+            className={`detail-add${justAdded ? " detail-add-done" : ""}`}
+            onClick={onAdd}
+          >
+            {justAdded
+              ? t.added
+              : lineTotal == null
+                ? t.addToOrder
+                : `${t.addToOrder} · ${formatQar(lineTotal, lang, menu.settings)}`}
+          </button>
         </div>
-
-        <button type="button" className="detail-add" onClick={onAdd}>
-          {justAdded
-            ? t.added
-            : lineTotal == null
-              ? t.addToOrder
-              : `${t.addToOrder} · ${formatQar(lineTotal, lang, menu.settings)}`}
-        </button>
       </div>
 
       {viewFrom ? (
-        <PhotoViewer src={dish.image} alt={title} closeLabel={t.close} from={viewFrom} onClose={() => setViewFrom(null)} />
+        <PhotoViewer
+          src={dish.image}
+          alt={title}
+          closeLabel={t.close}
+          from={viewFrom}
+          onClose={() => setViewFrom(null)}
+        />
       ) : null}
     </div>
   );

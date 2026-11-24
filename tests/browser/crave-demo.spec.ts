@@ -71,6 +71,26 @@ test("carts stay on their own brand", async ({ page }) => {
   await expect(page.getByRole("button", { name: /View order · 1/ })).toBeVisible();
 });
 
+test("detail sheet keeps close, photo, qty and add aligned", async ({ page }) => {
+  await page.goto("/float");
+  await page.locator("article:not([inert]) .slide-hit").first().click({ timeout: 15_000 });
+  const sheet = page.locator(".detail-sheet");
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator(".detail-kicker-row .ticket-close")).toBeVisible();
+  await expect(sheet.locator(".detail-photo-wrap img, .detail-photo-wrap .detail-photo")).toBeVisible();
+  await expect(sheet.locator(".detail-title-row .ticket-title")).toBeVisible();
+  await expect(sheet.locator(".detail-unit")).toBeVisible();
+  await expect(sheet.locator(".detail-foot .qty-num")).toHaveText("1");
+  await expect(sheet.locator(".detail-foot .detail-add")).toBeVisible();
+  const boxes = await Promise.all([
+    sheet.locator(".detail-kicker-row").boundingBox(),
+    sheet.locator(".detail-foot").boundingBox(),
+    sheet.locator(".detail-add").boundingBox(),
+  ]);
+  expect(boxes[0]?.y ?? 0).toBeLessThan(boxes[1]?.y ?? 0);
+  expect(boxes[2]?.width ?? 0).toBeGreaterThan(120);
+});
+
 test("category search and language work on bag", async ({ page }) => {
   await page.goto("/bag");
   const slide = page.locator("article:not([inert])").first();

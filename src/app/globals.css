@@ -471,10 +471,19 @@ body {
   background: rgba(255, 255, 255, 0.72);
 }
 
+.detail-sheet .sheet-grab {
+  top: 10px;
+}
+
+.detail-sheet .sheet-grab::after {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
 .detail-photo-wrap {
   position: relative;
-  height: 168px;
-  margin: 0 -20px 14px;
+  height: 200px;
+  margin: 0 -20px 12px;
   overflow: hidden;
   border-radius: 22px 22px 0 0;
   background: #14110f;
@@ -483,6 +492,7 @@ body {
 
 .detail-photo {
   object-fit: cover;
+  object-position: center;
 }
 
 .detail-photo-open {
@@ -557,14 +567,32 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-height: 36px;
+}
+
+.detail-sheet .ticket-kicker {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--brand-accent, #d52029);
+}
+
+.detail-sheet .ticket-close {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0 4px;
+  min-height: 36px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: #5c4a32;
 }
 
 .detail-title-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 2px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 16px;
+  margin-top: 4px;
 }
 
 .detail-title-row > div {
@@ -574,23 +602,28 @@ body {
 
 .detail-title-row .ticket-title {
   margin: 0;
-  color: #d52029;
+  color: #14110f;
 }
 
 .detail-unit {
   margin: 0;
+  padding-top: 0.15em;
   flex-shrink: 0;
   font-family: var(--font-sans);
-  font-size: var(--text-body);
-  font-weight: 700;
-  line-height: var(--leading-caption);
-  color: #d52029;
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--brand-accent, #d52029);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: end;
 }
 
 .detail-desc {
-  margin: 8px 0 14px;
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
+  margin: 10px 0 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
   color: #3a2f22;
 }
 
@@ -598,12 +631,13 @@ body {
   position: sticky;
   bottom: 0;
   z-index: 3;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
-  margin: 4px -20px 0;
+  column-gap: 12px;
+  margin: 16px -20px 0;
   padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px dashed rgba(20, 17, 15, 0.28);
+  border-top: 1px solid rgba(20, 17, 15, 0.12);
   background: #fbf4e6;
 }
 
@@ -1053,11 +1087,11 @@ button {
 .ticket-title {
   margin: 2px 0 0;
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
   letter-spacing: var(--track-tight);
-  color: var(--ink);
+  color: #14110f;
 }
 
 .ticket-close {
@@ -1181,18 +1215,20 @@ button {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin: 14px 0 4px;
+  margin: 16px 0 0;
 }
 
 .order-comment span {
   font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
   color: #14110f;
 }
 
 .order-comment textarea {
   width: 100%;
+  box-sizing: border-box;
   min-height: 72px;
   resize: vertical;
   padding: 10px 12px;
@@ -1201,8 +1237,8 @@ button {
   background: #fff;
   color: #14110f;
   font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
 }
 
 .order-comment textarea::placeholder {
@@ -2168,27 +2204,16 @@ button {
   opacity: 0.65;
 }
 
-.detail-note {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 12px 0;
-  font-size: 0.85rem;
+.detail-sheet .detail-add {
+  min-width: 0;
 }
 
-.detail-note textarea {
-  border-radius: 10px;
-  border: 1px solid rgba(243, 228, 196, 0.2);
-  background: #1a1714;
-  color: #f3e4c4;
-  padding: 10px 12px;
-  font: inherit;
-  resize: vertical;
+.detail-foot .line-qty {
+  flex-shrink: 0;
 }
 
-.detail-qty {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+.detail-foot .qty-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
 }
