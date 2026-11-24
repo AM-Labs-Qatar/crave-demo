@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BRANDS, isBrandId } from "@/brands/brands";
+import { BRANDS, isBrandId, themeStyle } from "@/brands/brands";
 import { requestLang } from "@/i18n/request-lang";
 
 export default async function ConfirmPage({
@@ -23,7 +23,7 @@ export default async function ConfirmPage({
   return (
     <main
       className="confirm-page"
-      style={{ ["--brand-accent" as string]: brand.accent }}
+      style={themeStyle(brand)}
       dir={ar ? "rtl" : "ltr"}
       lang={lang}
     >

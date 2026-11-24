@@ -40,6 +40,19 @@
   --ink: #f5f3f0;
   --ink-muted: rgba(245, 243, 240, 0.62);
   --ink-faint: rgba(245, 243, 240, 0.5);
+  /* Paper defaults. Each brand overrides these on .brand-root. */
+  --canvas: #14110f;
+  --paper: #fbf4e6;
+  --paper-ink: #14110f;
+  --paper-muted: #3a2f22;
+  --paper-faint: #6a5640;
+  --paper-field: #fff;
+  --paper-qty: #f3e4c4;
+  --paper-line: rgba(20, 17, 15, 0.22);
+  --paper-grab: rgba(20, 17, 15, 0.28);
+  --scrim: 20 17 15;
+  --sheet-radius: 22px;
+  --control-radius: 12px;
   /* Strong ease-out for UI motion: quick to respond, soft to settle. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -79,7 +92,12 @@ body {
   height: 100dvh;
   margin: 0 auto;
   overflow: hidden;
-  background: #14110f;
+  background: var(--canvas);
+}
+
+.brand-root {
+  min-height: 100dvh;
+  background: var(--canvas);
 }
 
 .shell.is-sheet .feed {
@@ -113,7 +131,7 @@ body {
   contain: layout paint;
   content-visibility: auto;
   contain-intrinsic-size: auto 100dvh;
-  background: #1a1512;
+  background: var(--canvas);
 }
 
 /* The next slides stay painted, so their photos finish before the swipe. */
@@ -163,12 +181,12 @@ body {
   background:
     linear-gradient(
       to bottom,
-      rgba(20, 17, 15, 0.5) 0%,
-      rgba(20, 17, 15, 0.12) 14%,
+      rgb(var(--scrim) / 0.55) 0%,
+      rgb(var(--scrim) / 0.14) 14%,
       transparent 38%,
-      rgba(20, 17, 15, 0.2) 58%,
-      rgba(20, 17, 15, 0.78) 80%,
-      rgba(20, 17, 15, 0.96) 100%
+      rgb(var(--scrim) / 0.22) 58%,
+      rgb(var(--scrim) / 0.82) 80%,
+      rgb(var(--scrim) / 0.96) 100%
     );
   pointer-events: none;
 }
@@ -441,9 +459,9 @@ body {
   overflow: hidden;
   padding: 0;
   overscroll-behavior: contain;
-  background: #fbf4e6;
-  color: #14110f;
-  border-radius: 22px 22px 0 0;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
   box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.35);
   animation: sheet-up 280ms cubic-bezier(0.32, 0.72, 0, 1);
   transform: translateZ(0);
@@ -488,8 +506,8 @@ body {
   height: 180px;
   margin: 0;
   overflow: hidden;
-  border-radius: 22px 22px 0 0;
-  background: #14110f;
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+  background: var(--canvas);
   touch-action: none;
 }
 
@@ -597,7 +615,7 @@ body {
   min-height: 32px;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
-  color: #6a5640;
+  color: var(--paper-faint);
 }
 
 .detail-title-row {
@@ -612,7 +630,7 @@ body {
   margin: 0;
   min-width: 0;
   overflow-wrap: anywhere;
-  color: #14110f;
+  color: var(--paper-ink);
 }
 
 .detail-unit {
@@ -633,7 +651,7 @@ body {
   font-size: var(--text-md);
   font-weight: var(--weight-regular);
   line-height: var(--leading-normal);
-  color: #3a2f22;
+  color: var(--paper-muted);
 }
 
 .detail-sheet .order-comment {
@@ -642,8 +660,8 @@ body {
 
 .detail-sheet .order-comment textarea {
   min-height: 56px;
-  background: #f3ebd9;
-  border-color: rgba(20, 17, 15, 0.12);
+  background: var(--paper-field);
+  border-color: var(--paper-line);
 }
 
 .detail-foot {
@@ -655,8 +673,8 @@ body {
   gap: 12px;
   margin: 0;
   padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px dashed rgba(20, 17, 15, 0.22);
-  background: #fbf4e6;
+  border-top: 1px dashed var(--paper-line);
+  background: var(--paper);
 }
 
 .detail-foot .qty-btn {
@@ -673,8 +691,8 @@ body {
   min-height: 48px;
   padding: 0 18px;
   border: 0;
-  border-radius: 12px;
-  background: #d52029;
+  border-radius: var(--control-radius);
+  background: var(--brand-accent, #d52029);
   color: #fff;
   font-family: var(--font-sans);
   font-size: var(--text-body);
@@ -1044,9 +1062,9 @@ button {
   overflow: auto;
   padding: 8px 20px calc(18px + env(safe-area-inset-bottom, 0px));
   overscroll-behavior: contain;
-  background: #fbf4e6;
-  color: #14110f;
-  border-radius: 22px 22px 0 0;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
   box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.35);
   animation: sheet-up 280ms cubic-bezier(0.32, 0.72, 0, 1);
   transform: translateZ(0);
@@ -1062,7 +1080,7 @@ button {
 }
 
 .sheet-grab-ink::after {
-  background: rgba(20, 17, 15, 0.28);
+  background: var(--paper-grab);
 }
 
 @keyframes sheet-up {
@@ -1079,7 +1097,7 @@ button {
 .ticket-scallop {
   height: 10px;
   margin: -6px -8px 12px;
-  background: radial-gradient(circle at 8px 0, #14110f 6px, transparent 6.5px);
+  background: radial-gradient(circle at 8px 0, var(--canvas) 6px, transparent 6.5px);
   background-size: 16px 10px;
   background-repeat: repeat-x;
   opacity: 0.9;
@@ -1099,7 +1117,7 @@ button {
   font-weight: 700;
   line-height: var(--leading-caption);
   letter-spacing: 0;
-  color: #d52029;
+  color: var(--brand-accent, #d52029);
 }
 
 .ticket-title {
@@ -1109,7 +1127,7 @@ button {
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
   letter-spacing: var(--track-tight);
-  color: #14110f;
+  color: var(--paper-ink);
 }
 
 .ticket-close {
@@ -1121,7 +1139,7 @@ button {
   font-size: var(--text-caption);
   font-weight: 700;
   letter-spacing: 0;
-  color: #5c4a32;
+  color: var(--paper-faint);
   cursor: pointer;
 }
 
@@ -1129,14 +1147,14 @@ button {
   height: 0;
   margin: 12px 0 14px;
   border: 0;
-  border-top: 1px dashed rgba(20, 17, 15, 0.28);
+  border-top: 1px dashed var(--paper-line);
 }
 
 .ticket-empty-title {
   margin: 8px 0 4px;
   font-family: var(--font-display);
   font-size: 1.2rem;
-  color: #6a5640;
+  color: var(--paper-faint);
 }
 
 /* One grid for every line, so steppers and prices share columns: name and
@@ -1156,7 +1174,7 @@ button {
   grid-template-columns: subgrid;
   align-items: start;
   padding: 12px 0;
-  border-bottom: 1px dashed rgba(20, 17, 15, 0.18);
+  border-bottom: 1px dashed var(--paper-line);
 }
 
 /* Total already draws the solid rule. The last dish must not stack a dashed edge on it. */
@@ -1182,7 +1200,7 @@ button {
   font-family: var(--font-sans);
   font-size: var(--text-caption);
   line-height: var(--leading-caption);
-  color: #6a5640;
+  color: var(--paper-muted);
 }
 
 .line-qty {
@@ -1195,9 +1213,10 @@ button {
   position: relative;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(20, 17, 15, 0.18);
+  border: 1px solid var(--paper-line);
   border-radius: 999px;
-  background: #f3e4c4;
+  background: var(--paper-qty);
+  color: var(--paper-ink);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -1227,6 +1246,7 @@ button {
   line-height: 36px;
   white-space: nowrap;
   text-align: end;
+  color: var(--brand-accent, #d52029);
 }
 
 .order-comment {
@@ -1241,7 +1261,7 @@ button {
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
-  color: #14110f;
+  color: var(--paper-ink);
 }
 
 .order-comment textarea {
@@ -1250,17 +1270,17 @@ button {
   min-height: 72px;
   resize: vertical;
   padding: 10px 12px;
-  border: 1.5px solid rgba(20, 17, 15, 0.16);
-  border-radius: 12px;
-  background: #fff;
-  color: #14110f;
+  border: 1.5px solid var(--paper-line);
+  border-radius: var(--control-radius);
+  background: var(--paper-field);
+  color: var(--paper-ink);
   font-family: var(--font-sans);
   font-size: var(--text-md);
   line-height: var(--leading-normal);
 }
 
 .order-comment textarea::placeholder {
-  color: #8a7358;
+  color: var(--paper-faint);
 }
 
 .ticket-sum {
@@ -1269,7 +1289,7 @@ button {
   align-items: baseline;
   margin: 12px 0 4px;
   padding-top: 10px;
-  border-top: 2px solid #14110f;
+  border-top: 2px solid var(--paper-ink);
   font-family: var(--font-sans);
   font-size: var(--text-caption);
   font-weight: 700;
@@ -1280,7 +1300,7 @@ button {
 .ticket-sum strong {
   font-size: 1.25rem;
   letter-spacing: 0;
-  color: #d52029;
+  color: var(--brand-accent, #d52029);
 }
 
 .clear-ticket {
@@ -1291,7 +1311,7 @@ button {
   font-size: var(--text-caption);
   font-weight: 700;
   letter-spacing: 0;
-  color: #6a5640;
+  color: var(--paper-faint);
   cursor: pointer;
   min-height: 36px;
   padding: 0;
@@ -1690,7 +1710,7 @@ button {
   column-gap: 8px;
   row-gap: 8px;
   padding: calc(10px + env(safe-area-inset-top, 0px)) var(--page-gutter) 24px;
-  background: linear-gradient(to bottom, rgba(12,10,9,.9), rgba(12,10,9,.65) 75%, transparent);
+  background: linear-gradient(to bottom, rgb(var(--scrim) / 0.92), rgb(var(--scrim) / 0.62) 75%, transparent);
 }
 
 /* The action cluster stays one group in the DOM. Its pieces share the header grid. The tracker sits on the header's right edge instead, so a short English category can keep the free space. */
@@ -1698,7 +1718,7 @@ button {
 .chrome-header .header-search { grid-area: search; justify-self: end; }
 .chrome-header .lang-btn { grid-area: lang; justify-self: start; }
 .chrome-header .chrome-actions > .cart-btn:not(.lang-btn) { grid-area: cart; justify-self: end; }
-.chrome-header .cart-btn { min-width: 48px; height: 48px; background: rgba(20,17,15,.8); border-color: rgba(243,228,196,.4); }
+.chrome-header .cart-btn { min-width: 48px; height: 48px; background: rgb(var(--scrim) / 0.8); border-color: color-mix(in srgb, var(--brand-accent, #f3e4c4) 50%, transparent); }
 .chrome-actions .lang-btn {
   padding-inline: 12px;
   font-size: var(--text-sm);
@@ -1918,9 +1938,9 @@ button {
 }
 .slide-portrait .scrim {
   background: linear-gradient(to bottom,
-    rgba(20,17,15,.88) 0%, rgba(20,17,15,.18) 16%,
-    transparent 36%, rgba(20,17,15,.2) 55%,
-    rgba(20,17,15,.85) 78%, #14110f 100%);
+    rgb(var(--scrim) / 0.88) 0%, rgb(var(--scrim) / 0.18) 16%,
+    transparent 36%, rgb(var(--scrim) / 0.2) 55%,
+    rgb(var(--scrim) / 0.85) 78%, var(--canvas) 100%);
 }
 
 /* —— Crave demo additions —— */
@@ -2166,10 +2186,10 @@ button {
 }
 
 .checkout-form input {
-  border-radius: 10px;
-  border: 1px solid rgba(243, 228, 196, 0.2);
-  background: #1a1714;
-  color: #f3e4c4;
+  border-radius: var(--control-radius);
+  border: 1px solid var(--paper-line);
+  background: var(--paper-field);
+  color: var(--paper-ink);
   padding: 12px 14px;
   font: inherit;
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BRANDS } from "@/brands/brands";
+import { BRANDS, themeStyle } from "@/brands/brands";
 import { useLocale } from "@/i18n/locale";
 import { formatQar } from "@/lib/money";
 import { findOrder, type DemoOrder } from "@/ordering/orders";
@@ -41,7 +41,7 @@ export function OrderReceipt({ orderNumber }: { orderNumber: string }) {
     formatQar(n, lang, { currencyEn: "QAR", currencyAr: "ر.ق" });
 
   return (
-    <main className="confirm" id="main" style={{ ["--brand-accent" as string]: brand.accent }}>
+    <main className="confirm" id="main" style={themeStyle(brand)}>
       <p className="landing-kicker">{order.brandName}</p>
       <p className="confirm-label">{t.orderNumber}</p>
       <h1 className="confirm-number" data-testid="order-number">
