@@ -42,14 +42,12 @@ export function OrderReceipt({ orderNumber }: { orderNumber: string }) {
 
   return (
     <main className="confirm" id="main" style={{ ["--brand-accent" as string]: brand.accent }}>
-      <p className="demo-banner">{t.demoBanner}</p>
       <p className="landing-kicker">{order.brandName}</p>
       <p className="confirm-label">{t.orderNumber}</p>
       <h1 className="confirm-number" data-testid="order-number">
         {order.orderNumber}
       </h1>
       <p>{t.thankBody}</p>
-      <p className="confirm-demo-pay">{t.demoPayment}</p>
       <p>
         {order.guestName} · {order.guestPhone}
       </p>

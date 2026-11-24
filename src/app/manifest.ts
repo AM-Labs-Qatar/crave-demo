@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Crave Holding Demo",
+    name: "Crave Holding",
     short_name: "Crave",
-    description: "Pickup menu pitch demo",
+    description: "Pickup menus for Float, Aseer Time, and BAG",
     start_url: "/",
     display: "standalone",
     background_color: "#14110F",

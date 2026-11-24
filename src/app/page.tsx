@@ -11,9 +11,6 @@ export default async function Home() {
     <LandingLocaleProvider initial={lang} >
       <main className="landing" dir={ar ? "rtl" : "ltr"} lang={lang}>
         <header className="landing-head">
-          <p className="demo-banner" role="status">
-            {ar ? "تجريبي · بدون رسوم حقيقية" : "Demo · no real charges"}
-          </p>
           <div className="landing-top">
             <p className="landing-eyebrow">Crave Holding Qatar</p>
             <LangButton tone="light" />
@@ -22,9 +19,7 @@ export default async function Home() {
             {ar ? "اختر علامة" : "Choose a brand"}
           </h1>
           <p className="landing-lead">
-            {ar
-              ? "عرض طلب الاستلام · كريف هولدنج قطر"
-              : "Pickup ordering demo · Crave Holding Qatar"}
+            {ar ? "استلام · كريف هولدنج قطر" : "Pickup · Crave Holding Qatar"}
           </p>
         </header>
         <ul className="brand-cards">
@@ -56,9 +51,7 @@ export default async function Home() {
           ))}
         </ul>
         <p className="landing-foot">
-          <Link href="/kitchen">
-            {ar ? "لوحة المطبخ (تجريبي)" : "Kitchen board (demo)"}
-          </Link>
+          <Link href="/kitchen">{ar ? "المطبخ" : "Kitchen"}</Link>
           <span className="am-labs-credit am-labs-credit--branch">
             Powered by AM Labs
           </span>

@@ -1,6 +1,6 @@
-# Crave Holding Qatar — pickup menu pitch demo
+# Crave Holding Qatar — pickup menus
 
-TikTok-style vertical scroll menus for **Float**, **Aseer Time**, and **BAG**, modelled on the Sushinaa QR menu UX. Static bilingual catalog, client cart, mock pickup checkout. No Turso, no admin, no real payments.
+TikTok-style vertical scroll menus for **Float**, **Aseer Time**, and **BAG**, modelled on the Sushinaa QR menu UX. Static bilingual catalog, client cart, pickup checkout. No Turso, no admin, no real payment gateway.
 
 **Repo:** [AM-Labs-Qatar/crave-demo](https://github.com/AM-Labs-Qatar/crave-demo)  
 **Do not deploy** unless asked.
@@ -34,12 +34,12 @@ Zero-price sheet rows are kept with `priceQar: null` (shown as “Options in sto
 
 Photos live under `public/menu/{brand}/`. Catalog JSON under `data/{brand}.json`. Cost fields are never written to client data.
 
-## Demo flow
+## Flow
 
 1. `/` — pick a brand  
 2. `/{float\|aseer\|bag}` — scroll menu, EN/AR, cart  
-3. Checkout → guest name/phone → **Demo payment — no charge** (always succeeds)  
+3. Checkout → guest name/phone → **Place order**  
 4. `/order/{id}` — order number ticket  
-5. `/kitchen` — localStorage demo board (no auth)
+5. `/kitchen` — local orders board (no auth)
 
 Carts are keyed per brand (`crave-demo-cart-{brand}`).

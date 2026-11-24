@@ -10,7 +10,6 @@ export function Landing() {
   const { lang, t } = useLocale();
   return (
     <main className="landing" id="main">
-      <p className="demo-banner">{t.demoBanner}</p>
       <header className="landing-head">
         <p className="landing-kicker">{t.company}</p>
         <div className="landing-tools">
@@ -39,7 +38,7 @@ export function Landing() {
         })}
       </ul>
       <footer className="landing-foot">
-        <Link href="/kitchen">{t.kitchenDemo}</Link>
+        <Link href="/kitchen">{t.kitchen}</Link>
         <AmLabsCredit placement="page" />
       </footer>
     </main>

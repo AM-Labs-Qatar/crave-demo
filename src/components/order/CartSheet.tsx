@@ -121,7 +121,7 @@ export function CartSheet({ open, onClose }: Props) {
         <header className="ticket-head">
           <div>
             <p className="ticket-kicker">{t.brand}</p>
-            <h2 id="ticket-title" className="ticket-title">{step === "pay" ? t.demoPayment : t.yourTicket}</h2>
+            <h2 id="ticket-title" className="ticket-title">{step === "pay" ? t.placeOrder : t.yourTicket}</h2>
           </div>
           <button ref={closeRef} type="button" className="ticket-close" onClick={requestClose}>{t.close}</button>
         </header>
@@ -182,7 +182,6 @@ export function CartSheet({ open, onClose }: Props) {
 
         {step === "pay" ? (
           <>
-            <p className="pay-note">{t.demoBanner}</p>
             <p className="line-name">{name.trim()}</p>
             <p className="line-meta">{phone.trim()}</p>
             {totalQar != null ? (
@@ -191,7 +190,7 @@ export function CartSheet({ open, onClose }: Props) {
                 <strong>{money(totalQar)}</strong>
               </div>
             ) : null}
-            <button type="button" className="detail-add ticket-action" onClick={pay}>{t.demoPayment}</button>
+            <button type="button" className="detail-add ticket-action" onClick={pay}>{t.placeOrder}</button>
             <button type="button" className="clear-ticket" onClick={() => setStep("guest")}>{t.back}</button>
           </>
         ) : null}

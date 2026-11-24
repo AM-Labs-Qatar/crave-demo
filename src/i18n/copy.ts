@@ -36,17 +36,16 @@ const EN = {
   thankBody: "Show this number at pickup.",
   checkout: "Checkout",
   continue: "Continue",
-  demoPayment: "Demo payment — no charge",
+  placeOrder: "Place order",
   orderNumber: "Order number",
   guestName: "Your name",
   guestPhone: "Phone number",
   enterName: "Enter your name",
   enterPhone: "Enter your phone",
   optionsInStore: "Options in store",
-  kitchenDemo: "Kitchen board (demo)",
+  kitchen: "Kitchen",
   brandsTitle: "Choose a brand",
-  brandsLead: "Pickup ordering demo · Crave Holding Qatar",
-  demoBanner: "Demo · no real charges",
+  brandsLead: "Pickup · Crave Holding Qatar",
   orderMissing: "This order is not on this device.",
   noOrders: "No orders yet",
   openDetails: "Open details for {0}",
@@ -61,7 +60,6 @@ const EN = {
   ofCount: "{0} of {1}",
   fewer: "Fewer",
   more: "More",
-  payDemo: "Pay (demo)",
   pickup: "Pickup",
 } as const;
 
@@ -101,17 +99,16 @@ const AR = {
   thankBody: "أظهر هذا الرقم عند الاستلام.",
   checkout: "إتمام الطلب",
   continue: "متابعة",
-  demoPayment: "دفع تجريبي — بدون رسوم",
+  placeOrder: "تأكيد الطلب",
   orderNumber: "رقم الطلب",
   guestName: "اسمك",
   guestPhone: "رقم الهاتف",
   enterName: "أدخل اسمك",
   enterPhone: "أدخل رقم هاتفك",
   optionsInStore: "الخيارات في المحل",
-  kitchenDemo: "لوحة المطبخ (تجريبي)",
+  kitchen: "المطبخ",
   brandsTitle: "اختر علامة",
-  brandsLead: "عرض طلب الاستلام · كريف هولدنج قطر",
-  demoBanner: "تجريبي · بدون رسوم حقيقية",
+  brandsLead: "استلام · كريف هولدنج قطر",
   orderMissing: "هذا الطلب غير موجود على هذا الجهاز.",
   noOrders: "لا طلبات بعد",
   openDetails: "فتح تفاصيل {0}",
@@ -126,7 +123,6 @@ const AR = {
   ofCount: "{0} من {1}",
   fewer: "أقل",
   more: "المزيد",
-  payDemo: "ادفع (تجريبي)",
   pickup: "استلام",
 } as const;
 
@@ -158,7 +154,7 @@ function fill(template: string, ...args: (string | number)[]) {
   return template.replace(/\{(\d+)\}/g, (_, i) => String(args[Number(i)] ?? ""));
 }
 
-/** Catalog copy wins when it has a non-empty string. Built-in demo copy fills the rest. */
+/** Catalog copy wins when it has a non-empty string. Built-in copy fills the rest. */
 export function strings(lang: Lang, copy?: Record<Lang, Record<string, string>>): Copy {
   const base: Record<string, string> = { ...(lang === "ar" ? AR : EN) };
   const overlay = copy?.[lang] ?? {};

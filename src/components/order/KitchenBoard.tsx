@@ -33,15 +33,12 @@ export function KitchenBoard() {
 
   return (
     <main className="kitchen-page" id="main">
-      <p className="demo-banner" role="status">
-        Kitchen board (demo) · local only · no auth
-      </p>
       <header className="kitchen-head">
         <h1>Kitchen</h1>
         <Link href="/">Brands</Link>
       </header>
       {orders.length === 0 ? (
-        <p className="kitchen-empty">No demo orders yet.</p>
+        <p className="kitchen-empty">No orders yet.</p>
       ) : (
         <ul className="kitchen-list">
           {orders.map((o) => (

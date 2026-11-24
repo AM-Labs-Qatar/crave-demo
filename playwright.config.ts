@@ -19,8 +19,9 @@ export default defineConfig({
   webServer: external
     ? undefined
     : {
-        command: "npm run start",
+        command: "npm run build && npm run start",
         url: `http://localhost:${port}`,
         reuseExistingServer: false,
+        timeout: 180_000,
       },
 });

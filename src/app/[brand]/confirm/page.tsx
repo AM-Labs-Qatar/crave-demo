@@ -27,9 +27,6 @@ export default async function ConfirmPage({
       dir={ar ? "rtl" : "ltr"}
       lang={lang}
     >
-      <p className="demo-banner" role="status">
-        {ar ? "تجريبي · بدون رسوم حقيقية" : "Demo · no real charges"}
-      </p>
       <p className="confirm-kicker">{name}</p>
       <h1 className="confirm-title">
         {ar ? "تم الطلب" : "Order placed"}
@@ -44,9 +41,6 @@ export default async function ConfirmPage({
         {ar
           ? `أظهر هذه التذكرة عند الاستلام · ${location}`
           : `Show this ticket at pickup · ${location}`}
-      </p>
-      <p className="confirm-demo-pay">
-        {ar ? "دفع تجريبي — بدون رسوم" : "Demo payment — no charge"}
       </p>
       <Link href={`/${slug}`} className="checkout-primary">
         {ar ? "العودة للقائمة" : "Back to menu"}

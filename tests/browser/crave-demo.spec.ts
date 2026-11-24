@@ -7,10 +7,10 @@ async function addFirstDish(page: Page, addLabel: string) {
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-test("english guest can place a demo order", async ({ page }) => {
+test("english guest can place an order", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Choose a brand" })).toBeVisible();
-  await expect(page.getByText("Demo · no real charges").first()).toBeVisible();
+  await expect(page.getByText("Pickup · Crave Holding Qatar")).toBeVisible();
   await page.getByRole("link", { name: /Float/ }).click();
   await expect(page).toHaveURL(/\/float$/);
   const float = page.locator("article:not([inert])").first();
@@ -25,17 +25,16 @@ test("english guest can place a demo order", async ({ page }) => {
   await page.getByLabel("Your name").fill("Nora");
   await page.getByLabel("Phone number").fill("55551234");
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByText("Demo payment — no charge").first()).toBeVisible();
-  await page.getByRole("button", { name: "Demo payment — no charge" }).click();
+  await page.getByRole("button", { name: "Place order" }).click();
   await expect(page.getByTestId("order-number")).toBeVisible({ timeout: 10_000 });
   const number = (await page.getByTestId("order-number").textContent())?.trim() ?? "";
   expect(number).toMatch(/^C-\d{4}$/);
   await page.goto("/kitchen");
-  await expect(page.getByText(/Kitchen/i).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kitchen" })).toBeVisible();
   await expect(page.getByText(number)).toBeVisible();
 });
 
-test("arabic guest can place a demo order", async ({ page }) => {
+test("arabic guest can place an order", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Switch to Arabic" }).click();
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
@@ -48,7 +47,7 @@ test("arabic guest can place a demo order", async ({ page }) => {
   await page.getByLabel("اسمك").fill("نورة");
   await page.getByLabel("رقم الهاتف").fill("55551234");
   await page.getByRole("button", { name: "متابعة" }).click();
-  await page.getByRole("button", { name: "دفع تجريبي — بدون رسوم" }).click();
+  await page.getByRole("button", { name: "تأكيد الطلب" }).click();
   await expect(page.getByTestId("order-number")).toHaveText(/^C-\d{4}$/, { timeout: 10_000 });
 });
 

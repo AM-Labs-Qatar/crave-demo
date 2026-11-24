@@ -27,10 +27,10 @@ const arabic = Noto_Sans_Arabic({
 
 export const metadata: Metadata = {
   title: {
-    default: "Crave Holding · Pickup demo",
+    default: "Crave Holding · Pickup",
     template: "%s · Crave Holding",
   },
-  description: "Pitch demo — TikTok-style pickup menus for Float, Aseer Time, and BAG.",
+  description: "TikTok-style pickup menus for Float, Aseer Time, and BAG.",
   robots: { index: false, follow: false },
   icons: {
     icon: [
