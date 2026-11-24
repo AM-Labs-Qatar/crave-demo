@@ -2121,6 +2121,7 @@ button {
 
 .confirm-page,
 .kitchen-page {
+  --on-accent: #042633;
   min-height: 100svh;
   max-width: 430px;
   margin: 0 auto;
@@ -2195,6 +2196,38 @@ button {
   flex-direction: column;
   gap: 6px;
   font-size: 0.85rem;
+}
+
+.ticket-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 14px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--paper-ink);
+}
+
+.ticket-field input {
+  min-height: 48px;
+  border-radius: var(--control-radius);
+  border: 1.5px solid var(--paper-line);
+  background: var(--paper-field);
+  color: var(--paper-ink);
+  padding: 12px 14px;
+  font: inherit;
+  font-weight: var(--weight-regular);
+}
+
+.ticket-field input[aria-invalid="true"] {
+  border-color: var(--brand-accent, #d52029);
+}
+
+.ticket-error {
+  margin: 0 0 12px;
+  color: var(--brand-accent, #d52029);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
 }
 
 .checkout-form input {

@@ -26,12 +26,20 @@ const arabic = Noto_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://crave-demo-eight.vercel.app"),
   title: {
     default: "Crave Holding · Pickup",
     template: "%s · Crave Holding",
   },
-  description: "TikTok-style pickup menus for Float, Aseer Time, and BAG.",
+  description: "Pickup menus for Float, Aseer Time, and BAG.",
   robots: { index: false, follow: false },
+  openGraph: {
+    title: "Crave Holding · Pickup",
+    description: "Pickup menus for Float, Aseer Time, and BAG.",
+    siteName: "Crave Holding",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },

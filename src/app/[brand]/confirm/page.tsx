@@ -1,7 +1,27 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BRANDS, isBrandId, themeStyle } from "@/brands/brands";
 import { requestLang } from "@/i18n/request-lang";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ brand: string }>;
+}): Promise<Metadata> {
+  const { brand: slug } = await params;
+  if (!isBrandId(slug)) return { title: "Order placed" };
+  const brand = BRANDS[slug];
+  const lang = await requestLang();
+  const name = lang === "ar" ? brand.nameAr : brand.nameEn;
+  return {
+    title: lang === "ar" ? `تم الطلب · ${name}` : `Order placed · ${name}`,
+    description:
+      lang === "ar"
+        ? "التذكرة محفوظة على هذا الجهاز. ليست عملية دفع."
+        : "The ticket is saved on this device. It is not a payment.",
+  };
+}
 
 export default async function ConfirmPage({
   params,

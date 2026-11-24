@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BRANDS, isBrandId } from "@/brands/brands";
+import { BRANDS, brandVoice, isBrandId } from "@/brands/brands";
 import { loadCatalog } from "@/catalog/menu";
 import { BrandMenu } from "@/components/menu/BrandMenu";
 import { AppFrame } from "@/components/site/AppFrame";
@@ -15,7 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const lang = await requestLang();
   const name = lang === "ar" ? brand.nameAr : brand.nameEn;
   const place = lang === "ar" ? brand.locationAr : brand.locationEn;
-  return { title: name, description: `${name} · ${place}` };
+  const kind = brandVoice(brand.id, lang).kind;
+  return {
+    title: name,
+    description: lang === "ar" ? `${name} · ${kind} · ${place}` : `${name}, a ${kind.toLowerCase()} at ${place}.`,
+  };
 }
 
 export default async function BrandPage({ params }: { params: Promise<Params> }) {

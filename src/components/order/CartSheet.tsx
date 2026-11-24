@@ -79,6 +79,9 @@ export function CartSheet({ open, onClose }: Props) {
     setStep("pay");
   }
 
+  const nameInvalid = error === t.enterName;
+  const phoneInvalid = error === t.enterPhone;
+
   function pay() {
     const orderNumber = makeOrderNumber();
     const brand = BRANDS[menu.brandId];
@@ -166,16 +169,33 @@ export function CartSheet({ open, onClose }: Props) {
         ) : null}
 
         {step === "guest" ? (
-          <form onSubmit={onGuest}>
+          <form onSubmit={onGuest} noValidate>
             <label className="ticket-field">
               <span>{t.guestName}</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} />
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                autoComplete="name"
+                maxLength={80}
+                required
+                aria-invalid={nameInvalid}
+                aria-describedby={error ? "guest-error" : undefined}
+              />
             </label>
             <label className="ticket-field">
               <span>{t.guestPhone}</span>
-              <input value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" maxLength={20} />
+              <input
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                autoComplete="tel"
+                inputMode="tel"
+                maxLength={20}
+                required
+                aria-invalid={phoneInvalid}
+                aria-describedby={error ? "guest-error" : undefined}
+              />
             </label>
-            {error ? <p className="ticket-error" role="alert">{error}</p> : null}
+            {error ? <p id="guest-error" className="ticket-error" role="alert">{error}</p> : null}
             <button type="submit" className="detail-add ticket-action">{t.continue}</button>
             <button type="button" className="clear-ticket" onClick={() => setStep("cart")}>{t.back}</button>
           </form>

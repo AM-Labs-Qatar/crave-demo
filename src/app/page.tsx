@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND_LIST } from "@/brands/brands";
 import { LandingLocaleProvider, LangButton } from "@/i18n/locale";
 import { requestLang } from "@/i18n/request-lang";
+
+export const metadata: Metadata = {
+  title: { absolute: "Choose a brand · Crave Holding" },
+  description: "Pickup menus for Float, Aseer Time, and BAG.",
+};
 
 export default async function Home() {
   const lang = await requestLang();
@@ -58,6 +64,8 @@ export default async function Home() {
         </ul>
         <p className="landing-foot">
           <Link href="/kitchen">{ar ? "المطبخ" : "Kitchen"}</Link>
+          <Link href="/privacy">{ar ? "الخصوصية" : "Privacy"}</Link>
+          <Link href="/terms">{ar ? "الشروط" : "Terms"}</Link>
           <span className="am-labs-credit am-labs-credit--branch">
             Powered by AM Labs
           </span>
