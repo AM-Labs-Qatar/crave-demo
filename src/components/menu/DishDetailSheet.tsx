@@ -139,7 +139,7 @@ export function DishDetailSheet({ dish, onClose }: Props) {
             </p>
           </div>
 
-          {description ? <p className="detail-desc">{description}</p> : null}
+          <p className="detail-desc">{description}</p>
 
           <label className="order-comment">
           <span>{voice.note}</span>

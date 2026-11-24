@@ -85,7 +85,7 @@ export const DishSlide = memo(function DishSlide({
               />
             </p>
           </div>
-          {description ? <p className="dish-desc dish-desc-feed">{description}</p> : null}
+          <p className="dish-desc dish-desc-feed">{description}</p>
           <span className="slide-cta">{voice.add}</span>
         </div>
       </button>
