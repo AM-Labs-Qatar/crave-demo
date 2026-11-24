@@ -434,10 +434,12 @@ body {
   position: relative;
   z-index: 1;
   flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
   height: auto;
   max-height: min(92svh, 820px);
-  overflow: auto;
-  padding: 0 20px 0;
+  overflow: hidden;
+  padding: 0;
   overscroll-behavior: contain;
   background: #fbf4e6;
   color: #14110f;
@@ -482,17 +484,27 @@ body {
 
 .detail-photo-wrap {
   position: relative;
-  height: 200px;
-  margin: 0 -20px 12px;
+  flex: 0 0 auto;
+  height: 180px;
+  margin: 0;
   overflow: hidden;
   border-radius: 22px 22px 0 0;
-  background: #14110f;
+  background: #efe6d6;
   touch-action: none;
 }
 
 .detail-photo {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+}
+
+.detail-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 20px 8px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .detail-photo-open {
@@ -567,10 +579,11 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 36px;
+  min-height: 32px;
 }
 
 .detail-sheet .ticket-kicker {
+  margin: 0;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
@@ -580,34 +593,30 @@ body {
 .detail-sheet .ticket-close {
   flex-shrink: 0;
   margin: 0;
-  padding: 0 4px;
-  min-height: 36px;
+  padding: 0 2px;
+  min-height: 32px;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
-  color: #5c4a32;
+  color: #6a5640;
 }
 
 .detail-title-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  column-gap: 16px;
-  margin-top: 4px;
-}
-
-.detail-title-row > div {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  align-items: baseline;
+  column-gap: 14px;
+  margin-top: 6px;
 }
 
 .detail-title-row .ticket-title {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: #14110f;
 }
 
 .detail-unit {
   margin: 0;
-  padding-top: 0.15em;
   flex-shrink: 0;
   font-family: var(--font-sans);
   font-size: var(--text-base);
@@ -627,17 +636,26 @@ body {
   color: #3a2f22;
 }
 
+.detail-sheet .order-comment {
+  margin: 14px 0 4px;
+}
+
+.detail-sheet .order-comment textarea {
+  min-height: 56px;
+  background: #f3ebd9;
+  border-color: rgba(20, 17, 15, 0.12);
+}
+
 .detail-foot {
-  position: sticky;
-  bottom: 0;
+  position: relative;
   z-index: 3;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  flex: 0 0 auto;
+  display: flex;
   align-items: center;
-  column-gap: 12px;
-  margin: 16px -20px 0;
+  gap: 12px;
+  margin: 0;
   padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid rgba(20, 17, 15, 0.12);
+  border-top: 1px dashed rgba(20, 17, 15, 0.22);
   background: #fbf4e6;
 }
 
@@ -651,7 +669,7 @@ body {
 }
 
 .detail-add {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 48px;
   padding: 0 18px;
   border: 0;

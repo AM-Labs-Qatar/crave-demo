@@ -52,7 +52,9 @@ export function DishDetailSheet({ dish, onClose }: Props) {
     const onGrab = Boolean(target.closest(".sheet-grab, .detail-photo-wrap"));
     const onControl = Boolean(target.closest("button, a, input, textarea, label"));
     if (onControl && !onGrab) return;
-    if (!onGrab && sheet.scrollTop > 2) return;
+    const body = sheet.querySelector(".detail-body");
+    const scrolled = (body instanceof HTMLElement ? body.scrollTop : sheet.scrollTop) > 2;
+    if (!onGrab && scrolled) return;
     trackPointer(e);
   }
 
@@ -114,40 +116,40 @@ export function DishDetailSheet({ dish, onClose }: Props) {
           ) : null}
         </div>
 
-        <header className="detail-kicker-row">
-          <p className="ticket-kicker">{category}</p>
-          <button ref={closeRef} type="button" className="ticket-close" onClick={requestClose}>
-            {t.close}
-          </button>
-        </header>
+        <div className="detail-body">
+          <header className="detail-kicker-row">
+            <p className="ticket-kicker">{category}</p>
+            <button ref={closeRef} type="button" className="ticket-close" onClick={requestClose}>
+              {t.close}
+            </button>
+          </header>
 
-        <div className="detail-title-row">
-          <div>
+          <div className="detail-title-row">
             <h2 id="detail-title" className="ticket-title">
               {title}
             </h2>
+            <p className="detail-unit" aria-live="polite">
+              <PriceShown
+                priceQar={dish.priceQar}
+                format={(n) => formatQar(n, lang, menu.settings)}
+                optionsLabel={t.optionsInStore}
+              />
+            </p>
           </div>
-          <p className="detail-unit" aria-live="polite">
-            <PriceShown
-              priceQar={dish.priceQar}
-              format={(n) => formatQar(n, lang, menu.settings)}
-              optionsLabel={t.optionsInStore}
+
+          {description ? <p className="detail-desc">{description}</p> : null}
+
+          <label className="order-comment">
+            <span>{t.comment}</span>
+            <textarea
+              value={note}
+              maxLength={400}
+              rows={2}
+              placeholder={t.commentPlaceholder}
+              onChange={(e) => setNote(e.target.value)}
             />
-          </p>
+          </label>
         </div>
-
-        {description ? <p className="detail-desc">{description}</p> : null}
-
-        <label className="order-comment">
-          <span>{t.comment}</span>
-          <textarea
-            value={note}
-            maxLength={400}
-            rows={3}
-            placeholder={t.commentPlaceholder}
-            onChange={(e) => setNote(e.target.value)}
-          />
-        </label>
 
         <div className="detail-foot">
           <div className="line-qty">

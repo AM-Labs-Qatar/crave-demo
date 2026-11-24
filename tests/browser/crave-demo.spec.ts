@@ -76,19 +76,28 @@ test("detail sheet keeps close, photo, qty and add aligned", async ({ page }) =>
   await page.locator("article:not([inert]) .slide-hit").first().click({ timeout: 15_000 });
   const sheet = page.locator(".detail-sheet");
   await expect(sheet).toBeVisible();
-  await expect(sheet.locator(".detail-kicker-row .ticket-close")).toBeVisible();
+  await expect(sheet.locator(".detail-body .detail-kicker-row .ticket-close")).toBeVisible();
   await expect(sheet.locator(".detail-photo-wrap img, .detail-photo-wrap .detail-photo")).toBeVisible();
   await expect(sheet.locator(".detail-title-row .ticket-title")).toBeVisible();
   await expect(sheet.locator(".detail-unit")).toBeVisible();
   await expect(sheet.locator(".detail-foot .qty-num")).toHaveText("1");
   await expect(sheet.locator(".detail-foot .detail-add")).toBeVisible();
-  const boxes = await Promise.all([
+  const [photo, body, kicker, note, foot, add, sheetBox] = await Promise.all([
+    sheet.locator(".detail-photo-wrap").boundingBox(),
+    sheet.locator(".detail-body").boundingBox(),
     sheet.locator(".detail-kicker-row").boundingBox(),
+    sheet.locator(".order-comment").boundingBox(),
     sheet.locator(".detail-foot").boundingBox(),
     sheet.locator(".detail-add").boundingBox(),
+    sheet.boundingBox(),
   ]);
-  expect(boxes[0]?.y ?? 0).toBeLessThan(boxes[1]?.y ?? 0);
-  expect(boxes[2]?.width ?? 0).toBeGreaterThan(120);
+  expect(photo?.y ?? 0).toBeLessThan(body?.y ?? 0);
+  expect(kicker?.y ?? 0).toBeLessThan(note?.y ?? 0);
+  expect(note?.y ?? 0).toBeLessThan(foot?.y ?? 0);
+  expect((note?.y ?? 0) + (note?.height ?? 0)).toBeLessThanOrEqual((foot?.y ?? 0) + 1);
+  expect(add?.width ?? 0).toBeGreaterThan(120);
+  expect(Math.abs((photo?.x ?? 0) - (sheetBox?.x ?? 0))).toBeLessThan(2);
+  expect(Math.abs((photo?.width ?? 0) - (sheetBox?.width ?? 0))).toBeLessThan(2);
 });
 
 test("category search and language work on bag", async ({ page }) => {
