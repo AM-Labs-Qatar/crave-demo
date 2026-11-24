@@ -1,0 +1,6 @@
+id,name,sku,category_reference,tax_group_reference,is_sold_by_weight,is_active,is_stock_product,price,cost,barcode,description,preparation_time,calories,walking_minutes_to_burn_calories,is_high_salt,image,name_localized,description_localized
+sku-1,Matcha Latte,SKU1,cat,tax,No,Yes,No,18,4.5,,Creamy matcha milk,,,,,https://example.com/a.jpg,لاتيه ماتشا,ماتشا كريمي
+sku-2,Hidden Item,SKU2,cat,tax,No,No,No,10,2,,Should skip,,,,,https://example.com/b.jpg,مخفي,
+sku-3,,SKU3,cat,tax,No,Yes,No,12,3,,Nameless skip,,,,,,,,
+sku-4,Icecream cone,SKU4,cat,tax,No,true,No,0,1,,Build in store,,,,,https://example.com/c.jpg,آيس كريم,ابنِ في المحل
+sku-5,Active One,SKU5,cat,tax,No,1,No,22.5,5.5,,A bowl,,,,,https://example.com/d.jpg,طبق نشط,وصف عربي
