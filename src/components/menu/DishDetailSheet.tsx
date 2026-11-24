@@ -8,6 +8,7 @@ import { useCart } from "@/ordering/cart";
 import { useLocale } from "@/i18n/locale";
 import { dishDescription, pickName, sectionName } from "@/i18n/localize";
 import { formatQar } from "@/lib/money";
+import { brandVoice } from "@/brands/brands";
 import { useMenu } from "@/catalog/context";
 import { useSheetDismiss } from "@/lib/sheet-dismiss";
 import { PhotoViewer } from "./PhotoViewer";
@@ -44,6 +45,7 @@ export function DishDetailSheet({ dish, onClose }: Props) {
   const category = sectionName(dish.section, lang, menu.categories);
   const patterned = isPatternImage(dish.image) || dish.image.startsWith("/brand/");
   const lineTotal = dish.priceQar == null ? null : Math.round(dish.priceQar * qty * 100) / 100;
+  const voice = brandVoice(menu.brandId, lang);
 
   function onPointerDown(e: PointerEvent) {
     const sheet = sheetRef.current;
@@ -140,12 +142,12 @@ export function DishDetailSheet({ dish, onClose }: Props) {
           {description ? <p className="detail-desc">{description}</p> : null}
 
           <label className="order-comment">
-            <span>{t.comment}</span>
-            <textarea
-              value={note}
-              maxLength={400}
-              rows={2}
-              placeholder={t.commentPlaceholder}
+          <span>{voice.note}</span>
+          <textarea
+            value={note}
+            maxLength={400}
+            rows={2}
+            placeholder={voice.noteHint}
               onChange={(e) => setNote(e.target.value)}
             />
           </label>
@@ -182,8 +184,8 @@ export function DishDetailSheet({ dish, onClose }: Props) {
             {justAdded
               ? t.added
               : lineTotal == null
-                ? t.addToOrder
-                : `${t.addToOrder} · ${formatQar(lineTotal, lang, menu.settings)}`}
+                ? voice.add
+                : `${voice.add} · ${formatQar(lineTotal, lang, menu.settings)}`}
           </button>
         </div>
       </div>

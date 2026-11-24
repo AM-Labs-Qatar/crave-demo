@@ -4,6 +4,7 @@ import { memo } from "react";
 import Image from "next/image";
 import type { Dish } from "@/catalog/types";
 import { isPatternImage } from "@/catalog/images";
+import { brandVoice } from "@/brands/brands";
 import { useMenu } from "@/catalog/context";
 import { useLocale } from "@/i18n/locale";
 import { dishDescription, pickName, sectionName } from "@/i18n/localize";
@@ -34,6 +35,7 @@ export const DishSlide = memo(function DishSlide({
   const patterned = isPatternImage(dish.image);
   const showPhoto = eager || patterned;
   const spoken = priceSpoken(dish.priceQar, (n) => formatQar(n, lang, menu.settings), t.optionsInStore);
+  const voice = brandVoice(menu.brandId, lang);
 
   return (
     <article
@@ -84,7 +86,7 @@ export const DishSlide = memo(function DishSlide({
             </p>
           </div>
           {description ? <p className="dish-desc dish-desc-feed">{description}</p> : null}
-          <span className="slide-cta">{t.addToOrder}</span>
+          <span className="slide-cta">{voice.add}</span>
         </div>
       </button>
     </article>

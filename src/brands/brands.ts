@@ -23,6 +23,7 @@ export type Brand = {
    * `scrim` is an "r g b" triple painted over the food photo.
    */
   theme: BrandTheme;
+  voice: BrandVoice;
 };
 
 export type BrandTheme = {
@@ -40,6 +41,22 @@ export type BrandTheme = {
   control: string;
 };
 
+/** How the place speaks. The words are the restaurant, not the cart software. */
+export type BrandVoice = {
+  kindEn: string;
+  kindAr: string;
+  addEn: string;
+  addAr: string;
+  orderEn: string;
+  orderAr: string;
+  emptyEn: string;
+  emptyAr: string;
+  noteEn: string;
+  noteAr: string;
+  noteHintEn: string;
+  noteHintAr: string;
+};
+
 export const BRANDS: Record<BrandId, Brand> = {
   float: {
     id: "float",
@@ -54,18 +71,32 @@ export const BRANDS: Record<BrandId, Brand> = {
     logo: "/brand/float-mark.png",
     markBg: "#0B1C22",
     theme: {
-      canvas: "#05080A",
-      paper: "#07090B",
-      ink: "#F4FBFD",
-      muted: "rgba(244, 251, 253, 0.72)",
-      faint: "rgba(244, 251, 253, 0.5)",
-      field: "#12181C",
-      qty: "#12181C",
-      line: "rgba(75, 199, 236, 0.4)",
-      grab: "rgba(244, 251, 253, 0.45)",
-      scrim: "4 18 24",
+      canvas: "#071016",
+      paper: "#F4FBFD",
+      ink: "#0B1C22",
+      muted: "#3E5C68",
+      faint: "#6A8794",
+      field: "#FFFFFF",
+      qty: "#E7F6FB",
+      line: "rgba(75, 199, 236, 0.45)",
+      grab: "rgba(11, 28, 34, 0.28)",
+      scrim: "6 22 30",
       radius: "24px",
-      control: "14px",
+      control: "16px",
+    },
+    voice: {
+      kindEn: "Dessert cafe",
+      kindAr: "مقهى حلويات",
+      addEn: "For the table",
+      addAr: "للطاولة",
+      orderEn: "The table",
+      orderAr: "الطاولة",
+      emptyEn: "Nothing on the table yet",
+      emptyAr: "الطاولة فاضية",
+      noteEn: "For the cafe",
+      noteAr: "للمقهى",
+      noteHintEn: "Less sweet, oat milk, no ice…",
+      noteHintAr: "أقل سكر، حليب شوفان، بدون ثلج…",
     },
   },
   aseer: {
@@ -94,6 +125,20 @@ export const BRANDS: Record<BrandId, Brand> = {
       radius: "28px",
       control: "16px",
     },
+    voice: {
+      kindEn: "Juice house",
+      kindAr: "بيت عصير",
+      addEn: "Order this",
+      addAr: "اطلبه",
+      orderEn: "Your juices",
+      orderAr: "عصيرك",
+      emptyEn: "No juices yet",
+      emptyAr: "ما طلبت عصير بعد",
+      noteEn: "For the juice",
+      noteAr: "للعصير",
+      noteHintEn: "Less sugar, no ice, extra mint…",
+      noteHintAr: "سكر أقل، بدون ثلج، نعناع زيادة…",
+    },
   },
   bag: {
     id: "bag",
@@ -121,8 +166,35 @@ export const BRANDS: Record<BrandId, Brand> = {
       radius: "12px",
       control: "8px",
     },
+    voice: {
+      kindEn: "Burger counter",
+      kindAr: "كاونتر برجر",
+      addEn: "Add it",
+      addAr: "زيده",
+      orderEn: "The bag",
+      orderAr: "الكيس",
+      emptyEn: "The bag is empty",
+      emptyAr: "الكيس فاضي",
+      noteEn: "For the kitchen",
+      noteAr: "للمطبخ",
+      noteHintEn: "No onion, extra sauce, well done…",
+      noteHintAr: "بدون بصل، صوص زيادة…",
+    },
   },
 };
+
+export function brandVoice(id: BrandId, lang: "en" | "ar") {
+  const voice = BRANDS[id].voice;
+  const ar = lang === "ar";
+  return {
+    kind: ar ? voice.kindAr : voice.kindEn,
+    add: ar ? voice.addAr : voice.addEn,
+    order: ar ? voice.orderAr : voice.orderEn,
+    empty: ar ? voice.emptyAr : voice.emptyEn,
+    note: ar ? voice.noteAr : voice.noteEn,
+    noteHint: ar ? voice.noteHintAr : voice.noteHintEn,
+  };
+}
 
 export function themeStyle(brand: Brand): CSSProperties {
   const theme = brand.theme;

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent } from "react";
 import { useRouter } from "next/navigation";
-import { BRANDS } from "@/brands/brands";
+import { brandVoice, BRANDS } from "@/brands/brands";
 import { useMenu } from "@/catalog/context";
 import { AmLabsCredit } from "@/components/site/AmLabsCredit";
 import { useLocale } from "@/i18n/locale";
@@ -22,6 +22,7 @@ export function CartSheet({ open, onClose }: Props) {
   const { lines, totalQar, inc, dec, clear } = useCart();
   const { lang, t } = useLocale();
   const menu = useMenu();
+  const voice = brandVoice(menu.brandId, lang);
   const router = useRouter();
   const closeRef = useRef<HTMLButtonElement>(null);
   const [step, setStep] = useState<Step>("cart");
@@ -120,14 +121,14 @@ export function CartSheet({ open, onClose }: Props) {
         <div className="sheet-grab sheet-grab-ink" aria-hidden="true" />
         <header className="ticket-head">
           <div>
-            <p className="ticket-kicker">{t.brand}</p>
-            <h2 id="ticket-title" className="ticket-title">{step === "pay" ? t.placeOrder : t.yourTicket}</h2>
+            <p className="ticket-kicker">{voice.kind}</p>
+            <h2 id="ticket-title" className="ticket-title">{step === "pay" ? t.placeOrder : voice.order}</h2>
           </div>
           <button ref={closeRef} type="button" className="ticket-close" onClick={requestClose}>{t.close}</button>
         </header>
         <p className="ticket-rule" aria-hidden="true" />
 
-        {step === "cart" && lines.length === 0 ? <p className="ticket-empty-title">{t.emptyTicket}</p> : null}
+        {step === "cart" && lines.length === 0 ? <p className="ticket-empty-title">{voice.empty}</p> : null}
 
         {step === "cart" && lines.length > 0 ? (
           <>

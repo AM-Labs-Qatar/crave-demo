@@ -1704,7 +1704,7 @@ button {
 .chrome-header {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr) 48px max-content max-content;
-  grid-template-areas: "branch branch . . ." "logo categories search lang cart";
+  grid-template-areas: "branch branch branch branch branch" "logo categories search lang cart";
   align-items: center;
   justify-content: start;
   column-gap: 8px;
@@ -1812,6 +1812,18 @@ button {
 .branch-switch.with-tracker { min-height: 36px; }
 .branch-switch > span:last-child { font-size: var(--text-md); }
 .branch-switch-name { min-width: 0; overflow-wrap: anywhere; }
+.branch-kind {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+.branch-kind::before {
+  content: "·";
+  margin-inline: 6px;
+  opacity: 0.7;
+}
 .brand-mark:focus-visible, .branch-switch:focus-visible { outline: 2px solid #f3e4c4; outline-offset: 2px; }
 .search-open .brand-mark { pointer-events: none; }
 
@@ -2254,4 +2266,102 @@ button {
   content: "";
   position: absolute;
   inset: -4px;
+}
+
+/* How the room feels. Float is a light dessert counter, Aseer a juice house, BAG a burger counter. */
+
+[data-theme="float"] .scrim {
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--scrim) / 0.22) 0%,
+    transparent 20%,
+    transparent 58%,
+    rgb(var(--scrim) / 0.28) 78%,
+    rgb(7 16 22 / 0.9) 100%
+  );
+}
+[data-theme="float"] .dish-photo { object-position: center 50%; }
+[data-theme="float"] .section-label {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 11px;
+}
+[data-theme="float"] .dish-name,
+[data-theme="float"] .detail-title-row .ticket-title {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+[data-theme="float"] .slide-copy { gap: 10px; }
+[data-theme="float"] .slide-cta {
+  border-radius: 999px;
+  font-weight: 500;
+  padding-inline: 20px;
+}
+[data-theme="float"] .detail-body { padding-top: 18px; }
+[data-theme="float"] .branch-kind {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+[data-theme="aseer"] .scrim {
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--scrim) / 0.18) 0%,
+    transparent 16%,
+    transparent 48%,
+    rgb(72 18 12 / 0.4) 74%,
+    rgb(48 8 8 / 0.92) 100%
+  );
+}
+[data-theme="aseer"] .dish-photo { object-position: center 36%; }
+[data-theme="aseer"] .slide-copy { gap: 10px; }
+[data-theme="aseer"] .dish-desc-feed { -webkit-line-clamp: 3; }
+[data-theme="aseer"] .slide-cta { border-radius: 999px; }
+[data-theme="aseer"] .detail-desc { line-height: 1.55; }
+
+[data-theme="bag"] .scrim {
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--scrim) / 0.5) 0%,
+    rgb(var(--scrim) / 0.12) 14%,
+    transparent 32%,
+    rgb(18 6 10 / 0.4) 58%,
+    rgb(12 4 8 / 0.94) 100%
+  );
+}
+[data-theme="bag"] .dish-photo { object-position: center 26%; }
+[data-theme="bag"] .dish-name {
+  font-size: 1.65rem;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+[data-theme="bag"] .dish-price { font-size: 1.2rem; }
+[data-theme="bag"] .dish-desc-feed { -webkit-line-clamp: 1; }
+[data-theme="bag"] .slide-copy { gap: 6px; }
+[data-theme="bag"] .slide-cta {
+  border-radius: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  min-height: 40px;
+}
+[data-theme="bag"] .detail-body { padding-top: 10px; }
+[data-theme="bag"] .detail-title-row .ticket-title {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+[data-theme="bag"] .detail-unit { font-size: 1.15rem; }
+[data-theme="bag"] .detail-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+[data-theme="bag"] .detail-add,
+[data-theme="bag"] .slide-cta {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
