@@ -38,7 +38,14 @@ export type BrandTheme = {
   grab: string;
   scrim: string;
   radius: string;
+  /** Corner of fields and notes. */
   control: string;
+  /** Corner of the filled action. */
+  button: string;
+  /** Tracking on the filled action. */
+  track: string;
+  /** Case of the filled action. Arabic turns this off. */
+  transform: "none" | "uppercase";
 };
 
 /** How the place speaks. The words are the restaurant, not the cart software. */
@@ -83,6 +90,9 @@ export const BRANDS: Record<BrandId, Brand> = {
       scrim: "6 22 30",
       radius: "24px",
       control: "16px",
+      button: "999px",
+      track: "0",
+      transform: "none",
     },
     voice: {
       kindEn: "Dessert cafe",
@@ -124,6 +134,9 @@ export const BRANDS: Record<BrandId, Brand> = {
       scrim: "48 8 8",
       radius: "28px",
       control: "16px",
+      button: "999px",
+      track: "0",
+      transform: "none",
     },
     voice: {
       kindEn: "Juice house",
@@ -165,6 +178,9 @@ export const BRANDS: Record<BrandId, Brand> = {
       scrim: "40 6 16",
       radius: "12px",
       control: "8px",
+      button: "8px",
+      track: "0.06em",
+      transform: "uppercase",
     },
     voice: {
       kindEn: "Burger counter",
@@ -213,6 +229,9 @@ export function themeStyle(brand: Brand): CSSProperties {
     "--scrim": theme.scrim,
     "--sheet-radius": theme.radius,
     "--control-radius": theme.control,
+    "--btn-radius": theme.button,
+    "--btn-track": theme.track,
+    "--btn-transform": theme.transform,
   } as CSSProperties;
 }
 
