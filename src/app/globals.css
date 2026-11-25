@@ -1670,7 +1670,7 @@ button {
   letter-spacing: var(--track-tight);
 }
 [dir="rtl"] .category-overlay-header h2 { font-family: var(--font-arabic); }
-.category-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .category-tile {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center;
   height: 56px; padding: 0 14px; border: 1px solid rgba(243,228,196,.16); border-radius: 14px;
