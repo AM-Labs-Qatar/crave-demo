@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { brandVoice } from "@/brands/brands";
 import { isPatternImage } from "@/catalog/images";
 import { useMenu } from "@/catalog/context";
 import type { Dish } from "@/catalog/types";
@@ -32,7 +31,6 @@ function Feed() {
   const menu = useMenu();
   const { itemCount, totalQar } = useCart();
   const { lang, t } = useLocale();
-  const voice = brandVoice(menu.brandId, lang);
   const [cartOpen, setCartOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [detail, setDetail] = useState<Dish | null>(null);
@@ -233,9 +231,6 @@ function Feed() {
   return (
     <div className={`shell${sheetOpen ? " is-sheet" : ""}${itemCount > 0 ? " has-order" : ""}`}>
       <header className={`chrome-header${searchOpen ? " search-open" : ""}`} inert={sheetOpen}>
-        <Link href="/" className="branch-switch" prefetch={false}>
-          <span className="branch-kind">{voice.kind}</span>
-        </Link>
         <Link href="/" className="brand-mark" aria-label={t.brandsTitle} prefetch={false}>
           <img src={menu.settings.logo} alt="" className="wordmark-img" width={160} height={36} />
         </Link>

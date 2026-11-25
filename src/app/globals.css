@@ -1578,7 +1578,7 @@ button {
 .menu-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0 12px; }
 .menu-tools :focus-visible { outline: 2px solid #f3e4c4; outline-offset: 2px; }
 .feed-search { scroll-snap-type: none; background: #14110f; }
-.search-results { padding: calc(164px + env(safe-area-inset-top, 0px)) 16px 100px; }
+.search-results { padding: calc(100px + env(safe-area-inset-top, 0px)) 16px 100px; }
 .search-summary { color: #d6cbb7; margin: 0 0 12px; }
 .search-result { display: flex; justify-content: space-between; align-items: center; gap: 12px;
   width: 100%; min-height: 76px; margin-bottom: 8px; padding: 12px;
@@ -1697,17 +1697,16 @@ button {
 @media (hover: hover) { .category-tile:not(:disabled):hover { background: rgba(243,228,196,.1); border-color: #c4a36a; } }
 @keyframes category-reveal { from { opacity: 0; transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .category-overlay[open] { animation: none; } .category-tile { transition: none; } }
-.shell .search-results { padding-top: calc(150px + env(safe-area-inset-top, 0px)); }
+.shell .search-results { padding-top: calc(100px + env(safe-area-inset-top, 0px)); }
 
-/* One shared control row on phones, with a full-size branch heading above. */
+/* Logo and actions share one row. */
 .chrome-header {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr) var(--btn-height) max-content max-content;
-  grid-template-areas: "branch branch branch branch branch" "logo categories search lang cart";
+  grid-template-areas: "logo categories search lang cart";
   align-items: center;
   justify-content: start;
   column-gap: 8px;
-  row-gap: 8px;
   padding: calc(10px + env(safe-area-inset-top, 0px)) var(--page-gutter) 24px;
   background: linear-gradient(to bottom, rgb(var(--scrim) / 0.92), rgb(var(--scrim) / 0.62) 75%, transparent);
 }
@@ -1788,40 +1787,7 @@ button {
   object-fit: contain;
   flex-shrink: 0;
 }
-.branch-switch {
-  grid-area: branch;
-  justify-self: start;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  max-width: 100%;
-  color: var(--ink);
-  text-decoration: none;
-  pointer-events: auto;
-  font-family: var(--font-sans);
-  font-size: var(--text-md);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
-  letter-spacing: 0;
-  text-shadow: 0 1px 4px rgba(0,0,0,.7);
-}
-.branch-switch.with-tracker { min-height: 36px; }
-.branch-switch > span:last-child { font-size: var(--text-md); }
-.branch-switch-name { min-width: 0; overflow-wrap: anywhere; }
-.branch-kind {
-  flex-shrink: 0;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.04em;
-  opacity: 0.78;
-}
-.branch-switch-name + .branch-kind::before {
-  content: "·";
-  margin-inline: 6px;
-  opacity: 0.7;
-}
-.brand-mark:focus-visible, .branch-switch:focus-visible { outline: 2px solid #f3e4c4; outline-offset: 2px; }
+.brand-mark:focus-visible { outline: 2px solid #f3e4c4; outline-offset: 2px; }
 .search-open .brand-mark { pointer-events: none; }
 
 /* Keep the expanding field aligned with its larger search button. */
@@ -2304,11 +2270,6 @@ button {
   font-size: 11px;
 }
 [data-theme="float"] .detail-body { padding-top: 18px; }
-[data-theme="float"] .branch-kind {
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-size: 11px;
-}
 
 [data-theme="aseer"] .scrim {
   background: linear-gradient(
