@@ -49,7 +49,6 @@ export function Landing() {
         })}
       </ul>
       <footer className="landing-foot">
-        <Link href="/kitchen">{t.kitchen}</Link>
         <AmLabsCredit placement="page" />
       </footer>
     </main>

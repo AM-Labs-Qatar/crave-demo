@@ -63,9 +63,6 @@ export default async function Home() {
           ))}
         </ul>
         <p className="landing-foot">
-          <Link href="/kitchen">{ar ? "المطبخ" : "Kitchen"}</Link>
-          <Link href="/privacy">{ar ? "الخصوصية" : "Privacy"}</Link>
-          <Link href="/terms">{ar ? "الشروط" : "Terms"}</Link>
           <span className="am-labs-credit am-labs-credit--branch">
             Powered by AM Labs
           </span>
