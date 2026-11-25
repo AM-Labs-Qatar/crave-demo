@@ -17,7 +17,7 @@ test("english guest can place an order", async ({ page }) => {
   await expect(float.locator(".dish-name")).toHaveText("Popsicle Gathering Box (6pcs)");
   await expect(float.getByText("99 QAR")).toBeVisible();
   await expect(float.locator("img").first()).toHaveAttribute("src", /\/menu\/float\//);
-  await addFirstDish(page, "Add to cart");
+  await addFirstDish(page, "For the table");
   await page.getByRole("button", { name: /View order/ }).click();
   await page.getByRole("button", { name: /^More / }).click();
   await expect(page.locator(".qty-num")).toHaveText("2");
@@ -41,7 +41,7 @@ test("arabic guest can place an order", async ({ page }) => {
   await page.getByRole("link", { name: /فلوت/ }).click();
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("article:not([inert]) .dish-name").first()).toBeVisible({ timeout: 15_000 });
-  await addFirstDish(page, "أضف إلى السلة");
+  await addFirstDish(page, "للطاولة");
   await page.getByRole("button", { name: /عرض الطلب/ }).click();
   await page.getByRole("button", { name: "إتمام الطلب" }).click();
   await page.getByLabel("اسمك").fill("نورة");
@@ -59,7 +59,7 @@ test("carts stay on their own brand", async ({ page }) => {
   await expect(aseer.locator("img").first()).toHaveAttribute("src", /\/menu\/aseer\//);
   await page.goto("/float");
   await expect(page.locator("article:not([inert]) .dish-name").first()).toBeVisible({ timeout: 15_000 });
-  await addFirstDish(page, "Add to cart");
+  await addFirstDish(page, "For the table");
   await expect(page.getByRole("button", { name: /View order · 1/ })).toBeVisible();
   const floatCart = await page.evaluate(() => localStorage.getItem("crave-demo-cart-float"));
   expect(floatCart).toBeTruthy();
