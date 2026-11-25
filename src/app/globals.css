@@ -202,17 +202,24 @@ body {
 }
 
 .slide-copy {
+  /* Caption rhythm: 8 between text rows, 12 before the action. */
+  --caption-gap: 8px;
+  --caption-gap-cta: 12px;
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--caption-gap);
   padding: 0 var(--page-gutter) calc(28px + env(safe-area-inset-bottom, 0px));
   pointer-events: none;
 }
 
 .section-label {
-  margin: 0 0 8px;
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-caption);
   font-weight: var(--weight-bold);
@@ -231,6 +238,7 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
+  margin: 0;
 }
 
 .dish-name {
@@ -328,7 +336,7 @@ body {
 }
 
 .dish-desc {
-  margin: 0 0 8px;
+  margin: 0;
   max-width: 34rem;
   font-size: var(--text-body);
   font-weight: var(--weight-regular);
@@ -392,7 +400,9 @@ body {
 }
 
 .slide-cta {
-  margin-top: 12px;
+  align-self: start;
+  /* flex gap already put 8px above; add 4 so the action sits 12px under the copy */
+  margin-top: calc(var(--caption-gap-cta) - var(--caption-gap));
 }
 
 .slide-hit {
